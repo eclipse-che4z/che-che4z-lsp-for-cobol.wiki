@@ -2,7 +2,7 @@ The current unit suite implementation assumes that each unit test creates and de
 In order to guarantee that the assumption above is still valid, any methods that are invoked inside the unit test should avoid to create a new Guice context and reuse what was provided by the single unit test. 
 This means that i.e. ```DefaultDataBusBroker``` cannot be declared static because this condition will force the application to create a new Guice context before the unit test will be executed.
 
-# A practical example
+## A practical example
 > The unit test suite ```UseCaseSuite``` contains a set of unit tests, for sake of simplicity we defined just two unit tests that both use the dependency injection with Guice to grab a reference to our databus for our copybook analysis process.
  
 ```java
