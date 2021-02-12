@@ -310,3 +310,7 @@ Whenever you fix a bug or add a new feature.
 ### Can I store the COBOL file outside the test?
 
 No.
+
+### Why do incomplete statements show weird syntax errors? 
+
+If there is an incomplete statement, e.g. `COPY.` instead of `COPY ABCD.`, then the parser turns on the lookahead tool that tries to find a matching grammar rule. It may not always succeed, expecially if the expected grammar rule is complicated and has a lot of options. In this case, some tokens may be falsy treated as variable or paragraph identifiers or the beginning of another statement. It may seem like an inconsistent behavior but solve it quite hard - you should provide rules that may match *every* possible state and throw errors on incorrect ones manually using code actions or semantic predicates. It is not a best practice and is not needed in the majority of cases. Concentrate on processing the correct statements first. 
