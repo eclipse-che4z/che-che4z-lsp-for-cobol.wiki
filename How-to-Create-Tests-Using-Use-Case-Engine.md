@@ -11,9 +11,9 @@ If something is required but is not found or does not match the expectations, th
 
 Here we come up with an idea of how to build proper use cases - create an example COBOL program that contains a statement or a case that should be tested, mark up all the variables, paragraphs, copybooks, erroring tokens etc. and then pass the text, diagnostics, and copybooks to the language engine and compare the expected and observed results. 
 
-The current implementation of this idea resides in the package com.broadcom.lsp.cobol.usecases.engine. The entry point is the UseCaseEngine class, which contains several methods that allow us to run use case tests with different configurations. This class applies syntax and semantic analysis for COBOL texts using the current Language Engine.
+The current implementation of this idea resides in the package `com.broadcom.lsp.cobol.usecases.engine`. The entry point is the UseCaseEngine class, which contains several methods that allow us to run use case tests with different configurations. This class applies syntax and semantic analysis for COBOL texts using the current Language Engine.
 
-For test purposes, it is required to mark *all* the syntax and semantic elements (i.e. errors, variables, paragraphs, and copybooks) in the text. The affected token should be wrapped with curly brackets {} with special tags. Diagnostic IDs for the elements are optional. Without special tags, a token inside curly brackets is considered a diagnostic of a syntax error. 
+For test purposes, it is required to mark *all* the semantic elements (i.e. variables, constants, paragraphs, sections, and copybooks) in the text. If there are tokens that produce syntax errors, they should be marked too. The affected token should be wrapped with curly brackets {} with special tags. Diagnostic IDs for the elements are optional. Without special tags, a token inside curly brackets is considered a diagnostic of a syntax error. 
 
 Tags:
 * `$` - Variable
@@ -27,9 +27,9 @@ Tags:
 * `%` - Subroutine
 * `{_ _}` - Multi-token error
 
-By default, tags are treated as an element usage. With '*' specified the occurrence is treated as a definition. For example, {$*VAR1} is a definition for variable VAR1, and {#PAR2} is the usage of paragraph PAR2. Copybook definitions are optional, by default they point to the beginning of the copybook. Predefined variable definitions are implicit, so they are present in the analysis result by default. 
+By default, tags are treated as an element usage. With '*' specified the occurrence is treated as a definition. For example, {$*VAR1} is a definition for variable VAR1, and {#PAR2} is the usage of paragraph PAR2. Copybook definitions are optional, by default they point to the beginning of the copybook. Predefined variable definitions are implicit, so they are present in the analysis result by default. It means that if you have a `{&EIBCALEN}` predefined variable usage in the text, you don't need to define in the `DATA DIVISION`, they are provided by the language engine. The full list of those variables you may find in the `com.broadcom.lsp.cobol.core.semantics.PredefinedVariableContext` class.
 
-All tags are removed during processing, so "MOVE 00 TO {_{$CHILD} OF {$PARENT}|id_}." is treated as "MOVE 00 TO CHILD OF PARENT." with positions according to the resulting text.
+All tags are removed during processing, so "MOVE 00 TO {$CHILD|id}." is treated as "MOVE 00 TO CHILD." with positions according to the resulting text.
 
 After the analysis is finished, the AnalysisResult of the current Language Engine is compared with the expected one. The order of elements in a list does not matter, the output shows the difference. For example, the given output:
 ```
@@ -91,13 +91,24 @@ The only logic you need inside the method is calling the `UseCaseEngine.runTest`
 
 * `runTest(String text, List<CobolText> copybooks, Map<String, Diagnostic> expectedDiagnostics, List<String> subroutineNames, CopybookProcessingMode processingMode)` - the same as previously mentioned, also allows specifying the processing mode. This might be useful when you test features related to copybook processing. For details see the Javadoc for `com.broadcom.lsp.cobol.service.CopybookProcessingMode`
 
+Processing mode specifies how the copybooks are processed during the analysis. For example, `ENABLED` means applying analysis to the copybooks and automatic downloading without asking the user. Please, refer to the `com.broadcom.lsp.cobol.service.CopybookProcessingMode` for the details. 
+
+The default value is `ENABLED`. You should not change it unless you are testing the special cases of copybook processing.
+
 ### Diagnostics
 
-Diagnostics is optional for semantic elements. To specify a semantic error, add '|', and the ID of the expected diagnostic at this position: {$CHILD|InvalidDefinition}. In this case, there is an according to key-value pair inside expected diagnostics.
+A syntax error can be defined as follows: {DIVISIONs|1}. The map of expected tokens should contain '1' as a key, and a diagnostic with the message "Syntax error on 'DIVISIONs' expected DIVISION". The position of the diagnostic should be null. 
 
-A syntax error can be defined as follows: {DIVISIONs|1}. The map of expected tokens should contain '1' as a key, and a diagnostic with the message "Syntax error on 'DIVISIONs' expected DIVISION". The position of the diagnostic should be null. You can only use this pattern for one-token syntax or semantic errors.
+Diagnostics is optional for semantic elements. To specify a semantic error, add '|', and the ID of the expected diagnostic at this position: {$CHILD|invalidDefinition}. In this case, the map of expected tokens should contain a pair `"invalidDefintion" -> new Diagnostic(null, "Invalid definition for: CHILD", DiagnosticSeverity.ERROR, SourceInfoLevel.ERROR.getText()`. See below the explanation. 
 
-The diagnostic ID can contain any text except whitespace or the chars from the tags list. It can be a descriptive name, e.g. “invalidDefintion” or just a number to show the order. You can reuse the same ID several times if there are errors with the same severity and message at different positions. Also, one token may have several IDs split by the `|` character, e.g. `{$ERRORVAR|1|2|3}`, where 1, 2, and 3 represent different errors on the same token. 
+The diagnostic ID can contain any text except whitespace or the chars from the tags list. It can be a descriptive name, e.g. “invalidDefintion” or just a number to show the order. You can reuse the same ID several times if there are errors with the same severity and message at different positions. Also, one token may have several IDs split by the `|` character, e.g. `{$ERRORVAR|1|2|3}`, where 1, 2, and 3 represent different errors on the same token. It may happen, for example, if the defined variable represents a group item without nested elementary items and its level number is higher than 01 when there is no 01 variable before it:
+```
+...
+       WORKING-STORAGE SECTION.
+       05 {$*SOMEVAR|1|2}.
+       PROCEDURE DIVISION.
+...
+```
 
 The UseCaseEngine uses the `org.eclipse.lsp4j.Diagnostic` class for syntax and semantic errors. The range is extracted automatically while the preprocessing, so it should always be `null`. If it is not, the value will be ignored. 
 
@@ -128,7 +139,7 @@ ImmutableMap.of(
 
 Here `ImmutableMap.of` is just a way to instantly create a map; “1” is a diagnostic ID mentioned in the text; `null` represents a position range that will be calculated automatically; `"A \"PICTURE\" clause was not found for elementary item VARNAME"` is the expected error message (notice that the `”` chars are escaped using `\`); `DiagnosticSeverity.Error` is the expected severity; `ERROR.getText()` is the source info that matches the expected severity level.
 
-Some semantic errors may consist of several tokens. In order to show this, you may use multi-token error declaration: {_{$CHILD} OF {$PARENT}|id_}. The included semantic elements will be also processed as usual. So, if it is a semantic error, e.g. starting position warning, the variable is found and added to the list, and the warning is shown. But if it is a syntax error, most likely, the variable is not recognized. It means that in this case the `$` sign should be skipped. 
+Some errors may consist of several tokens. In order to show this, you may use multi-token error declaration: `{_COPY {~ABCD}.|id_}`. The included semantic elements will be also processed as usual. So, if it is a semantic error, e.g. starting position warning, the variable is found and added to the list, and the warning is shown. But if it is a syntax error, most likely, the variable is not recognized. It means that in this case the `$` sign should be skipped. 
 
 #### Example 1:
 
