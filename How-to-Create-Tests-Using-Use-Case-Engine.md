@@ -282,7 +282,7 @@ Sometimes it is hard to predict which way ANTLR will parse the syntactically inc
 
 ### Why does the build fail after I created a test that passes?
 
-The project is configured to apply the style check on the build, so if your test is not formatted properly, it will fail. Just press Ctrl+Alt+L  to apply the auto-formatting. Auto-formatting is not supported on Mac OS.
+The project is configured to apply the style check on the build, so if your test is not formatted properly, it will fail. Just press `Ctrl+Alt+L` (Windows) or `⌥⌘L` (Mac OS) to apply the auto-formatting. 
 
 ### Why is the ‘public’ keyword highlighted?
 
