@@ -27,7 +27,7 @@ Tags:
 * `%` - Subroutine
 * `{_ _}` - Multi-token error
 
-By default, tags are treated as an element usage. With '*' specified the occurrence is treated as a definition. For example, {$*VAR1} is a definition for variable VAR1, and {#PAR2} is the usage of paragraph PAR2. Copybook definitions are optional, by default they point to the beginning of the copybook. Predefined variable definitions are implicit, so they are present in the analysis result by default. It means that if you have a `{&EIBCALEN}` predefined variable usage in the text, you don't need to define in the `DATA DIVISION`, they are provided by the language engine. The full list of those variables you may find in the `com.broadcom.lsp.cobol.core.semantics.PredefinedVariableContext` class.
+By default, tags are treated as an element usage. With '*' specified the occurrence is treated as a definition. For example, {$*VAR1} is a definition for variable VAR1, and {#PAR2} is the usage of paragraph PAR2. Copybook definitions are optional, by default they point to the beginning of the copybook. Predefined variable definitions are implicit, so they are present in the analysis result by default. It means that if you have a `{&EIBCALEN}` predefined variable usage in the text, you don't need to define in the `DATA DIVISION`, they are provided by the language engine. The full list of those variables you may find in the `org.eclipse.lsp.cobol.core.semantics.PredefinedVariableContext` class.
 
 All tags are removed during processing, so "MOVE 00 TO {$CHILD|id}." is treated as "MOVE 00 TO CHILD." with positions according to the resulting text.
 
