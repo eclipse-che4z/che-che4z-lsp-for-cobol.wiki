@@ -11,7 +11,7 @@ If something is required but is not found or does not match the expectations, th
 
 Here we come up with an idea of how to build proper use cases - create an example COBOL program that contains a statement or a case that should be tested, mark up all the variables, paragraphs, copybooks, erroring tokens etc. and then pass the text, diagnostics, and copybooks to the language engine and compare the expected and observed results. 
 
-The current implementation of this idea resides in the package `com.broadcom.lsp.cobol.usecases.engine`. The entry point is the UseCaseEngine class, which contains several methods that allow us to run use case tests with different configurations. This class applies syntax and semantic analysis for COBOL texts using the current Language Engine.
+The current implementation of this idea resides in the package `org.eclipse.lsp.cobol.usecases`. The entry point is the UseCaseEngine class, which contains several methods that allow us to run use case tests with different configurations. This class applies syntax and semantic analysis for COBOL texts using the current Language Engine.
 
 For test purposes, it is required to mark *all* the semantic elements (i.e. variables, constants, paragraphs, sections, and copybooks) in the text. If there are tokens that produce syntax errors, they should be marked too. The affected token should be wrapped with curly brackets {} with special tags. Diagnostic IDs for the elements are optional. Without special tags, a token inside curly brackets is considered a diagnostic of a syntax error. 
 
