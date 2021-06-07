@@ -89,9 +89,9 @@ The only logic you need inside the method is calling the `UseCaseEngine.runTest`
 
 * `runTest(String text, List<CobolText> copybooks, Map<String, Diagnostic> expectedDiagnostics, List<String> subroutineNames)` - the same as previous, but allows specifying subroutine names. By default the list is empty.
 
-* `runTest(String text, List<CobolText> copybooks, Map<String, Diagnostic> expectedDiagnostics, List<String> subroutineNames, CopybookProcessingMode processingMode)` - the same as previously mentioned, also allows specifying the processing mode. This might be useful when you test features related to copybook processing. For details see the Javadoc for `com.broadcom.lsp.cobol.service.CopybookProcessingMode`
+* `runTest(String text, List<CobolText> copybooks, Map<String, Diagnostic> expectedDiagnostics, List<String> subroutineNames, CopybookProcessingMode processingMode)` - the same as previously mentioned, also allows specifying the processing mode. This might be useful when you test features related to copybook processing. For details see the Javadoc for `org.eclipse.lsp.cobol.service.CopybookProcessingMode`
 
-Processing mode specifies how the copybooks are processed during the analysis. For example, `ENABLED` means applying analysis to the copybooks and automatic downloading without asking the user. Please, refer to the `com.broadcom.lsp.cobol.service.CopybookProcessingMode` for the details. 
+Processing mode specifies how the copybooks are processed during the analysis. For example, `ENABLED` means applying analysis to the copybooks and automatic downloading without asking the user. Please, refer to the `org.eclipse.lsp.cobol.service.CopybookProcessingMode` for the details. 
 
 The default value is `ENABLED`. You should not change it unless you are testing the special cases of copybook processing.
 
@@ -123,7 +123,7 @@ Split lines that are too long into several lines that can be concatenated. The r
 
 The majority of diagnostics have the default severity level “ERROR”. There is a special class `org.eclipse.lsp4j.DiagnosticSeverity` that contains all the possible values.
 
-The `Diagnostic` class constructor also expects text describing its source. Especially for this we have the `com.broadcom.lsp.cobol.service.delegates.validation.SourceInfoLevels` class. The source info level should match the severity level, i.e. if the severity level is `DiagnosticSeverity.ERROR`, the source should be `SourceInfoLevel.ERROR`. Do not pass the object itself, but call the `getText()` method of the required enum element. 
+The `Diagnostic` class constructor also expects text describing its source. Especially for this we have the `org.eclipse.lsp.cobol.service.delegates.validation.SourceInfoLevels` class. The source info level should match the severity level, i.e. if the severity level is `DiagnosticSeverity.ERROR`, the source should be `SourceInfoLevel.ERROR`. Do not pass the object itself, but call the `getText()` method of the required enum element. 
 
 The typical diagnostics look like this:
 
@@ -164,7 +164,7 @@ Some code in COBOL can be extracted to a copybook and then be included in the fi
 
 By default, the definition of the copybook points to the first character of the first line in the file under the copybook URI. This is done to let the “Go to Definition” function open the copybook file. It is determined, so you do not have to specify the definition explicitly - it is calculated by the Engine. 
 
-The UseCaseEngine expects a list of `com.broadcom.lsp.cobol.positive.CobolText` instances that contain the copybook name and its content. They both are strings and might be literals or static final fields. 
+The UseCaseEngine expects a list of `org.eclipse.lsp.cobol.positive.CobolText` instances that contain the copybook name and its content. They both are strings and might be literals or static final fields. 
 
 As mentioned above, if the copybook contains an error, it is shown on the COPY statement. To do this, you need to wrap it with multi-token diagnostics, e.g. `{_COPY {~SMTH}.|1_}`. Here, “1” is the error ID, “~” is a copybook mark, “{_” and “_}” show the borders of the error range. The error ID should be the same as for the actual erroring token inside the copybook. 
 
@@ -240,7 +240,7 @@ The token name must start with an uppercase letter and the rule name with a lowe
 
 As the last step with grammar, just reference the `divisionStatement` rule in the `startRule` and `multiToken` rules. Now build the project to proceed.
 
-You also have to extend the `com.broadcom.lsp.cobol.usecases.engine.UseCasePreprocessorListener` and override the newly generated methods `enterDivisionStatement` and `exitDivisionStatement`. Copy the logic from some other rules, e.g. variables, replacing the “Variable” with “Division”. The requirement of duplicating the logic is caused by the nominative Java type system. You will also need to add new maps for definitions and usages, and do the same for the com.broadcom.lsp.cobol.usecases.engine.TestData class to store the extracted values. 
+You also have to extend the `org.eclipse.lsp.cobol.usecases.engine.UseCasePreprocessorListener` and override the newly generated methods `enterDivisionStatement` and `exitDivisionStatement`. Copy the logic from some other rules, e.g. variables, replacing the “Variable” with “Division”. The requirement of duplicating the logic is caused by the nominative Java type system. You will also need to add new maps for definitions and usages, and do the same for the `org.eclipse.lsp.cobol.usecases.engine.TestData` class to store the extracted values. 
 
 The final change in the tests is to assert the analysis result for definitions in the UseCaseEngine#assertResultEquals(). Nothing complicated here, just repeat the logic of other elements with the new message. 
 
@@ -252,7 +252,7 @@ Voila, “MAGIC” will be retrieved as a division definition.
 
 ## Testing with UseCaseUtils
 
-If the UseCaseEngine cannot help you with the test, you can try the `com.broadcom.lsp.cobol.service.delegates.validations.UseCaseUtils` class. It contains a number of “analyze” methods with similar logic to “runTest” in the UseCaseEngine. The only difference is that the `analyzeForErrors` method filters out all the syntax errors with the severity below “ERROR”, so you will not see any warnings or info messages in the analysis result. 
+If the UseCaseEngine cannot help you with the test, you can try the `org.eclipse.lsp.cobol.service.delegates.validations.UseCaseUtils` class. It contains a number of “analyze” methods with similar logic to “runTest” in the UseCaseEngine. The only difference is that the `analyzeForErrors` method filters out all the syntax errors with the severity below “ERROR”, so you will not see any warnings or info messages in the analysis result. 
 
 Those methods also require a document URI as the first argument. You can use the `DOCUMENT_URI` from this class as a default value, or provide a custom one. It doesn't change  anything in the internal logic. 
 
