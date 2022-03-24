@@ -22,7 +22,8 @@ Tags:
 * `~` - Copybook
 * `*` - Definition
 * `|` - Diagnostic
-* `^` - Replacement
+* `^` - Replacement that calculates the position of the element after the replacement
+* ` - Replacement that calculates the position of the element before the replacement
 * `&` - Constant (predefined variable)
 * `%` - Subroutine
 * `{_ _}` - Multi-token error
@@ -81,7 +82,7 @@ We recommend that you store the text to test in a static final field. Remember, 
 
 This type of test is expected to have only one test method (one marked with `@Test` annotation). It should be package-private, as well as the test itself, so as not to produce a visibility code smell. 
 
-Here you can see a copybook named “DEF77”. It contains a variable definition that produces an error. All the errors inside copybooks should traverse through the copybook hierarchy to the COBOL file. The entire COPY statement, including the `COPY` keyword, the period in the end, and `REPLACING`, if present, are underlined with the same error. You can put the IDs of the nested error afterwards.
+Here you can see a copybook named “DEF77”. It contains a variable definition that produces an error. All the errors inside copybooks should traverse through the copybook hierarchy to the COBOL file. The entire COPY statement, including the `COPY` keyword, the period in the end, and `REPLACING`, if present, are underlined with the same error. You can put the IDs of the nested error afterward.
 
 The only logic you need inside the method is calling the `UseCaseEngine.runTest` and passing the test data to it. It will be described further in detail. Currently, there are three options to run the analysis: 
 
@@ -178,7 +179,9 @@ Subroutines are COBOL programs that can be called from the main program. You don
 
 To show that the token will be replaced during the pre-processing on the current language engine, you can mark it with the '^' character with the result specified after. For example, {$*:TAG:-ID^CSTOUT-ID} returns ':TAG:-ID' as the text, and CSTOUT-ID as a variable definition. The position is calculated as for the replacement.
 
-The replacing length need not be equal to the replaceable token length. It is a known language engine limitation that it extracts the positions for tokens after the replacing, so it might not match the initial code representation. 
+The position will be calculated as for the replacement. If you specify {~CPYNM`CPYNM_ABC}, the result will be 'CPYNM' as the text and the 'CPYNM_ABC' as a copybook usage name. The position will be calculated as for the original text.
+
+The replacing length need not be equal to the replaceable token length. It is a known language engine limitation that it extracts the positions for tokens after the replacing, so it might not match the initial code representation.
 
 ### Predefined Variables
 
