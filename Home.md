@@ -1,1 +1,2 @@
-Welcome to the che-che4z-lsp-for-cobol wiki!
+## [Code Style Guide](https://github.com/eclipse/che-che4z-lsp-for-cobol/wiki/Code-Style-Guide)
+## [How to Create Tests Using Use Case Engine](https://github.com/eclipse/che-che4z-lsp-for-cobol/wiki/How-to-Create-Tests-Using-Use-Case-Engine)
