@@ -1,15 +1,15 @@
-A good example of a `dialect` is `idms` [dialect](https://github.com/eclipse/che-che4z-lsp-for-cobol/tree/development/server/dialect-idms)
+A good example of a dialect is the IDMS [dialect](https://github.com/eclipse/che-che4z-lsp-for-cobol/tree/development/server/dialect-idms)
 
 A dialect extension has 2 parts:
-- `jar` file with `dialect` logic
-- `VS Code Extension` that contains `jar` file within `.vsix` extension file (see [Idms Dialect Support VS Code Extension](https://github.com/eclipse/che-che4z-lsp-for-cobol/tree/development/clients/idms-dialect-support))
+- `jar` file with dialect logic
+- VS Code Extension that contains the `jar` file within the `.vsix` extension file (see [IDMS Dialect Support VS Code Extension](https://github.com/eclipse/che-che4z-lsp-for-cobol/tree/development/clients/idms-dialect-support))
 
-VS Code Extension logic is quite straightforward: extension just registers itself in the `COBOL LS Support` VS Code Extension using a path to a `jar` file ([idms path example](https://github.com/eclipse/che-che4z-lsp-for-cobol/tree/development/clients/idms-dialect-support/server/jar)), a path to `snippets`, and other information about a `dialect` ([idms dialect extension example](https://github.com/eclipse/che-che4z-lsp-for-cobol/blob/development/clients/idms-dialect-support/src/extension.ts))
+The VS Code Extension logic is quite straightforward: the extension just registers itself in the `COBOL LS Support` VS Code Extension using a path to a `jar` file ([idms path example](https://github.com/eclipse/che-che4z-lsp-for-cobol/tree/development/clients/idms-dialect-support/server/jar)), a path to snippets, and other information about a dialect ([idms dialect extension example](https://github.com/eclipse/che-che4z-lsp-for-cobol/blob/development/clients/idms-dialect-support/src/extension.ts))
 
-The main `dialect` logic is situated in the `jar` file
+The main dialect logic is situated in the `jar` file
 
-# How to build a `jar` file for a `dialect` extension
-If you have your own `COBOL dialect` it supposes that there are some instructions that cannot be parsed by regular `COBOL` and they need to be parsed and substituted with spaces by your `dialect` logic, also there can be a new type of `copybooks` that must be properly resolved and injected into the `COBOL program`.
+# How to build a `jar` file for a dialect extension
+If you have your own COBOL dialect it supposes that there are some instructions that cannot be parsed by the regular COBOL parser and they need to be parsed and substituted with spaces by your dialect logic. There might also be a new type of copybook that must be properly resolved and injected into the COBOL program.
 
 ## 1. Prepare the `maven` java module
 To create a new module with dialect logic you need to add a dependency for the `common` module because for now, the only way to create a new dialect is to implement the `CobolDialect` interface.
