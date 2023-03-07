@@ -1,4 +1,4 @@
-`COBOL LS` VS Code Extension implements LSP protocol to provide `COBOL Language Support` functionality. It means that the `COBOL LS` Extension contains 2 parts: "Client" and "Server", "Client" is a part that is visible in the VS Code and acts as a VS Code Extension, but most of the logic is situated in the "Server" part that does the actual code analysis and provides results to the "Client" side of the Extension via the LSP protocol.
+The COBOL Language Support VS Code Extension implements the LSP protocol to provide language support functionality. The COBOL LS Extension therefore contains 2 parts: "Client" and "Server". The "Client" is the part that is visible in VS Code and acts as a VS Code Extension, but most of the logic is situated in the "Server" part, which does the actual code analysis and provides results to the "Client" side of the Extension via the LSP protocol.
 
 Repository  
 |--[.github](https://github.com/eclipse/che-che4z-lsp-for-cobol/tree/development/.github) (GitHub properties)     
@@ -39,14 +39,14 @@ This module contains all the necessary implementations for `DaCo` dialect proces
 * Implementation of the **`CobolDialect`** interface
 
 ## `dialect-idms` Module
-This module contains all the necessary implementations for `Idms` dialect processing:
+This module contains all the necessary implementations for `IDMS` dialect processing:
 * `Antlr4` files for lexer and parser 
 * Dialect-specific `AST` nodes
 * Dialect-specific `AST processors`
 * Implementation of the **`CobolDialect`** interface
 
 ## `engine` Module
-Engine module contains the main logic for COBOL language processing such as:
+The engine module contains the main logic for COBOL language processing such as:
 * Infrastructure for `client-server` communications
 * `Copybook` storage and cache
 * `Preprocessor` analysis
@@ -61,7 +61,7 @@ Engine module contains the main logic for COBOL language processing such as:
 The test module contains an engine for testing called the `Use Case Engine`.
   
 This test engine is only for testing purposes and does not contain any analysis logic.  
-[Here is more information](https://github.com/eclipse/che-che4z-lsp-for-cobol/wiki/How-to-Create-Tests-Using-Use-Case-Engine) about `Use Case Engine` and how to use it.
+For more information, see [How-to-Create-Tests-Using-Use-Case-Engine](https://github.com/eclipse/che-che4z-lsp-for-cobol/wiki/How-to-Create-Tests-Using-Use-Case-Engine).
 
 # Client Part
 
