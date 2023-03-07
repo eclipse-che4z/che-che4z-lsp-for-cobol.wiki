@@ -74,15 +74,15 @@ The client part contains 3 VS Code Extension Surfaces (clients):
 
 ## COBOL LS Support Surface
 
-This module contains the main `COBOL LS` extension logic:
+This module contains the main COBOL LS extension logic:
 * `Client-server` communication from a `client` perspective
 * Infrastructure for registering `dialects`
 * `Copybook` infrastructure for the client part
 * `Settings` and `configurations` providers
-* Integration with other `Broadcom` extensions
+* Integration with other Broadcom extensions
 
-## `DaCo Dialect Support` Surface
-This module provides `DaCo Dialect` registration logic and a surface for `DaCo Dialect Support` VS Code Extension
+## DaCo Dialect Support Surface
+This module provides DaCo Dialect registration logic and a surface for the DaCo Dialect Support VS Code Extension
 
-## `Idms Dialect Support` Surface
-This module provides `Idms Dialect` registration logic and a surface for `Idms Dialect Support` VS Code Extension
+## IDMS Dialect Support Surface
+This module provides IDMS Dialect registration logic and a surface for the IDMS Dialect Support VS Code Extension
