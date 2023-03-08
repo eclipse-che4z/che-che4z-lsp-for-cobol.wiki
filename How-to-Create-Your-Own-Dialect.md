@@ -9,9 +9,9 @@ The VS Code Extension logic is quite straightforward: the extension just registe
 The main dialect logic is situated in the `jar` file
 
 # How to build a `jar` file for a dialect extension
-If you have your own COBOL dialect it supposes that there are some instructions that cannot be parsed by the regular COBOL parser and they need to be parsed and substituted with spaces by your dialect logic. There might also be a new type of copybook that must be properly resolved and injected into the COBOL program.
+If you have your own COBOL dialect, there are probably some instructions that cannot be parsed by the regular COBOL parser, which need to be parsed and substituted with spaces by your dialect logic. There might also be a new type of copybook that must be properly resolved and injected into the COBOL program.
 
-## 1. Prepare the `maven` java module
+## 1. Prepare the maven java module
 To create a new module with dialect logic you need to add a dependency for the `common` module because for now, the only way to create a new dialect is to implement the `CobolDialect` interface.
 ```XML
         <dependency>
@@ -21,10 +21,10 @@ To create a new module with dialect logic you need to add a dependency for the `
             <scope>provided</scope>
         </dependency>
 ```
-This library anyway will be included in the final `engine` build, so it can have a `provided` scope.
+This library will be included in the final engine build, so it can have a `provided` scope.
 
 ## 2. `CobolDialect` implementation
-The core interface that needs to be implemented for a new dialect is the `CobolDialect` interface. The final `.jar` file with a dialect implementation will be picked up by the `engine` using `URLClassLoader`, so the `.jar` file and `CobolDialect` implementation class must follow the naming convention to be picked up. 
+The core interface that needs to be implemented for a new dialect is the `CobolDialect` interface. The final `.jar` file with a dialect implementation will be picked up by the engine using `URLClassLoader`, so the `.jar` file and `CobolDialect` implementation class must follow the naming convention to be picked up. 
 
 `CobolDialect` has the following methods that need to be implemented/overridden:
 - `getName` - returns the name of the `dialect`
@@ -41,9 +41,9 @@ Take a look into [Idm dialect implementation](https://github.com/eclipse/che-che
 ### 2.1. Naming convention and a dialect constructor convention
 For the fastest picking up a new dialect logic implemented in the separate `.jar` file, this file and a class with the `CobolDialect` implementation must follow the naming convention.
 
-- `.jar` file must have the `dialect-` prefix. For example: `dialect-idms.jar`
-- `CobolDialect` interface implementation class must have the `Dialect` suffix. For example: `IdmsDialect`
-- `CobolDialect` implementation class must have a constructor with the following signature:
+- the `.jar` file must have the `dialect-` prefix. For example: `dialect-idms.jar`
+- the `CobolDialect` interface implementation class must have the `Dialect` suffix. For example: `IdmsDialect`
+- the `CobolDialect` implementation class must have a constructor with the following signature:
 
 It is needed to pass to the `dialect` `CopybookService` and `MessageService` services
 
@@ -56,14 +56,14 @@ public final class SomeDialect implements CobolDialect {
 }
 ```
 
-For more information take a look into `DialectDiscoveryFolderService` class that implements a picking-up dialect logic
+For more information see the `DialectDiscoveryFolderService` class, which implements a picking-up dialect logic
 
 ### 2.2. `CopybookService` interface
 `CopybookService` is a service that provides copybook-resolving logic and is needed to get the content of the requested copybook with taking into account copybook processing settings and dialect folders
 
-- `invalidateCache` - removes all cached `copybooks`
-- `resolve` - returns a `copybook` content with a URI of the `copybook`, or blank structure if the `copybook` was not resolved
-- `store` - stores a `copybook` in the cache, mostly used for testing purposes, because the `resolve` copybook method already has this logic and after resolving the `copybook` you can be sure that this `copybook` was stored in the cache
+- `invalidateCache` - removes all cached copybooks
+- `resolve` - returns a copybook content with a URI of the copybook, or blank structure if the copybook was not resolved
+- `store` - stores a copybook in the cache, mostly used for testing purposes, because the `resolve` copybook method already has this logic and after resolving the copybook you can be sure that this copybook was stored in the cache
 
 ### 2.3. `MessageService` interface
 `MessageService` is used to retrieve a message for the error or warning using a string key
@@ -71,13 +71,13 @@ For more information take a look into `DialectDiscoveryFolderService` class that
 
 ### 2.4. `DialectProcessingContext`
 Dialect processing context is a context that holds all needed objects for dialect processing. There is a copybook config, document URI, etc.
-Also, the context has an `ExtendedSource` object that is used to extend or modify `COBOL` text
+Also, the context has an `ExtendedSource` object that is used to extend or modify COBOL text
 
 ### 2.5. Mapping and `ExtendedSource`
-When dialects extend `COBOL` text with `dialect` copybooks we need to track all changes to be able to answer the question "where this token came from?". The `ExtendedSource` object serves to keep the `COBOL` text consistent and to track changes and extensions of the `COBOL` text. 
+When dialects extend COBOL text with dialect copybooks we need to track all changes to be able to answer the question "where this token come from?". The `ExtendedSource` object serves to keep the COBOL text consistent and to track changes and extensions of the COBOL text. 
 
 It has the following methods:
-- `replace` - replaces in the document defined range with the given copybook document. For example, when you are resolving a `copybook` you probably want to replace a `copybook` statement with a `copybook` content
+- `replace` - replaces in the document defined range with the given copybook document. For example, when you are resolving a copybook you probably want to replace a copybook statement with a copybook content
 - `extend` - the same as `replace` but with adjusting copybook statement range
 - `insert` - inserts a copybook document after the given line
 - `extendedText` - generates extended text based on extends, inserts, and replacements of the original COBOL text
@@ -89,16 +89,16 @@ and others
 
 ***
 
-# How to build your `dialect` extension
-Now when you have a properly generated `.jar` file with `CobolDialect` implementation inside, you need to wrap it to the VS Code Extension and implement simple logic to register your dialect to the main `COBOL LS` Extension.
+# How to build your dialect extension
+Now when you have a properly generated `.jar` file with `CobolDialect` implementation inside, you need to wrap it to the VS Code Extension and implement simple logic to register your dialect to the main COBOL LS Extension.
 
 A good example is [Idms Dialect Support Extension](https://github.com/eclipse/che-che4z-lsp-for-cobol/tree/development/clients/idms-dialect-support)
 
-Here is a [folder](https://github.com/eclipse/che-che4z-lsp-for-cobol/tree/development/clients/idms-dialect-support/server/jar) for a `.jar` file with your `dialect` logic.
+Here is a [folder](https://github.com/eclipse/che-che4z-lsp-for-cobol/tree/development/clients/idms-dialect-support/server/jar) for a `.jar` file with your dialect logic.
 And simple Idms Dialect Extension [logic](https://github.com/eclipse/che-che4z-lsp-for-cobol/blob/development/clients/idms-dialect-support/src/extension.ts):
-- get main `COBOL LS` Extension
+- get main COBOL LS Extension
 - wait for the main `COBOL LS` Extension activation
-- get `COBOL LS` Extension API surface
+- get COBOL LS Extension API surface
 - use returned API to register a new dialect:
 ```TypeScript
         const main = vscode.extensions.getExtension(mainExtension);
