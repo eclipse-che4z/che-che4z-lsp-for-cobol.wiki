@@ -27,7 +27,7 @@ This library will be included in the final engine build, so it can have a `provi
 The core interface that needs to be implemented for a new dialect is the `CobolDialect` interface. The final `.jar` file with a dialect implementation will be picked up by the engine using `URLClassLoader`, so the `.jar` file and `CobolDialect` implementation class must follow the naming convention to be picked up. 
 
 `CobolDialect` has the following methods that need to be implemented/overridden:
-- `getName` - returns the name of the `dialect`
+- `getName` - returns the name of the dialect
 - `extend` - extends extended source with dialect's copybooks if needed. Use the `CopybookService` to resolve copybooks
 - `processText` - process extended source and returns list of created nodes with list of errors (if any)
 - `getProcessors` - returns a list of processors that will be applied to the `AST` on the defined processing stage
