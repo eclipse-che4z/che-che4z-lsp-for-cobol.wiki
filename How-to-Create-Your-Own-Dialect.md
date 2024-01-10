@@ -96,9 +96,10 @@ A good example is [Idms Dialect Support Extension](https://github.com/eclipse/ch
 
 Here is a [folder](https://github.com/eclipse/che-che4z-lsp-for-cobol/tree/development/clients/idms-dialect-support/server/jar) for a `.jar` file with your dialect logic.
 And simple Idms Dialect Extension [logic](https://github.com/eclipse/che-che4z-lsp-for-cobol/blob/development/clients/idms-dialect-support/src/extension.ts):
-- get main COBOL LS Extension
-- wait for the main `COBOL LS` Extension activation
-- get COBOL LS Extension API surface
+- import COBOL LS api:
+```
+import { getV1Api } from "@code4z/cobol-dialect-api";
+```
 - use returned API to register a new dialect:
 ```TypeScript
         const main = vscode.extensions.getExtension(mainExtension);
