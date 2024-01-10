@@ -97,29 +97,36 @@ A good example is [Idms Dialect Support Extension](https://github.com/eclipse/ch
 Here is a [folder](https://github.com/eclipse/che-che4z-lsp-for-cobol/tree/development/clients/idms-dialect-support/server/jar) for a `.jar` file with your dialect logic.
 And simple Idms Dialect Extension [logic](https://github.com/eclipse/che-che4z-lsp-for-cobol/blob/development/clients/idms-dialect-support/src/extension.ts):
 - import COBOL LS api:
-```
+```TypeScript
 import { getV1Api } from "@code4z/cobol-dialect-api";
 ```
 - use returned API to register a new dialect:
 ```TypeScript
-        const main = vscode.extensions.getExtension(mainExtension);
-	if (main === undefined) {
-		throw new Error("Cannot find COBOL LS extension");
-	}
+         const extensionId = context.extension.id;
+  const extensionUri = context.extensionUri;
+  const snippets = vscode.Uri.joinPath(extensionUri, "snippets.json");
+  const jar = vscode.Uri.joinPath(
+    extensionUri,
+    "server",
+    "jar",
+    "dialect-idms.jar",
+  );
+  const v1Api = await getV1Api(extensionId);
+  if (v1Api instanceof Error) {
+    vscode.window.showErrorMessage(v1Api.toString());
+    return;
+  }
+  const unregister = await v1Api.registerDialect({
+    name: "IDMS",
+    description: "IDMS dialect support",
+    snippets,
+    jar,
+  });
+  if (unregister instanceof Error) {
+    vscode.window.showErrorMessage(unregister.toString());
+    return;
+  }
+  unregisterDialect = unregister;
+}
 
-        let mainApi = await main.activate();	
-	if (mainApi === undefined) {
-		throw new Error("COBOL LS API is invalid");
-	}
-
-	const executablePath = join(ext.extensionPath, "server", "jar");
-	const snippetPath = join(ext.extensionPath, "snippets.json");
-
-	mainApi.dialectAPI_1_0().registerDialect({
-		extensionId: extensionId, 
-		name: "IDMS", 
-		path: executablePath, 
-		description: "IDMS dialect support", 
-		snippetPath: snippetPath
-	});
 ```
