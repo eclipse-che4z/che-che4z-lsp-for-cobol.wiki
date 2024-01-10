@@ -102,7 +102,7 @@ import { getV1Api } from "@code4z/cobol-dialect-api";
 ```
 - use returned API to register a new dialect:
 ```TypeScript
-         const extensionId = context.extension.id;
+  const extensionId = context.extension.id;
   const extensionUri = context.extensionUri;
   const snippets = vscode.Uri.joinPath(extensionUri, "snippets.json");
   const jar = vscode.Uri.joinPath(
