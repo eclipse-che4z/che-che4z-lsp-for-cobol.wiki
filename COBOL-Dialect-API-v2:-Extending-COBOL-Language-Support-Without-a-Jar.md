@@ -6,7 +6,7 @@
 
 That API has two generations. **v1** dialects ship a Java `.jar` that runs server-side inside the language server. **v2** — the subject of this series — is **java-free**: your extension registers a plain TypeScript callback that receives the document text directly and rewrites it, with no JVM involved. If you already maintain a v1 dialect, this series won't cover migrating it; it's written for anyone building new dialect support, or evaluating whether to build on v2 going forward.
 
-The series is grounded entirely in real code from this repository — the [`@code4z/cobol-dialect-api`](../src) package itself, and three dialect extensions that consume it: [`sample-dialect-support`](../../sample-dialect-support) (a minimal reference), [`daco-dialect-support`](../../daco-dialect-support) (a production, grammar-based dialect), and [`idms-dialect-support`](../../idms-dialect-support) (mentioned only to note that it's still v1, not v2).
+The series is grounded entirely in real code from this repository — the [`@code4z/cobol-dialect-api`](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/tree/development/clients/cobol-dialect-api) package itself, and three dialect extensions that consume it: [`sample-dialect-support`](../../sample-dialect-support) (a minimal reference), [`daco-dialect-support`](../../daco-dialect-support) (a production, grammar-based dialect), and [`idms-dialect-support`](../../idms-dialect-support) (mentioned only to note that it's still v1, not v2).
 
 ## Table of Contents
 
