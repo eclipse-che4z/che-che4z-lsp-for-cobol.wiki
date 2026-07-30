@@ -1,9 +1,9 @@
 Series: *COBOL Dialect API v2* — Article 3 of 4 · [Overview](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/COBOL-Dialect-API-v2:-Extending-COBOL-Language-Support-Without-a-Jar)
 
-- 1. [Getting Started with the Dialect API v2](./01-getting-started-with-dialect-api-v2.md)
-- 2. [Inside `IDocumentProcessingContext`](./02-inside-idocumentprocessingcontext.md)
+- 1. [Getting Started with the Dialect API v2](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/Getting-Started-with-the-COBOL-Dialect-API-v2-(Java%E2%80%90Free-Dialects))
+- 2. [Inside `IDocumentProcessingContext`](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/Inside-IDocumentProcessingContext:-Rewriting-Text,-Resolving-Copybooks,-and-Reporting-Diagnostics)
 - **3. Case Study: Building a Production Dialect** *(this article)*
-- 4. [Publishing and Versioning Your Dialect Extension](./04-publishing-and-versioning-your-dialect-extension.md)
+- 4. [Publishing and Versioning Your Dialect Extension](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/Publishing-and-Versioning-Your-Dialect-Extension)
 
 Articles 1 and 2 built and inspected a small, regex-based dialect. This article walks through [`daco-dialect-support`](../../daco-dialect-support), a real dialect shipped for Datacom's `COPY MAID` preprocessor, to show how the same five `IDocumentProcessingContext` primitives scale up to a grammar-based, production-grade preprocessor.
 
