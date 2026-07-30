@@ -1,8 +1,8 @@
 Series: *COBOL Dialect API v2* — Article 4 of 4 · [Overview](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/COBOL-Dialect-API-v2:-Extending-COBOL-Language-Support-Without-a-Jar)
 
-- 1. [Getting Started with the Dialect API v2](./01-getting-started-with-dialect-api-v2.md)
-- 2. [Inside `IDocumentProcessingContext`](./02-inside-idocumentprocessingcontext.md)
-- 3. [Case Study: Building a Production Dialect](./03-case-study-building-a-production-dialect.md)
+- 1. [Getting Started with the Dialect API v2](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/Getting-Started-with-the-COBOL-Dialect-API-v2-(Java%E2%80%90Free-Dialects))
+- 2. [Inside `IDocumentProcessingContext`](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/Inside-IDocumentProcessingContext:-Rewriting-Text,-Resolving-Copybooks,-and-Reporting-Diagnostics)
+- 3. [Case Study: Building a Production Dialect](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/Case-Study:-Building-a-Production-Dialect-(DaCo))
 - **4. Publishing and Versioning Your Dialect Extension** *(this article)*
 
 Your dialect extension is a normal VS Code extension that happens to depend on another extension's runtime API. That dependency shapes three things covered here: what actually has to ship inside your `.vsix`, how your extension declares and survives version drift against the main extension, and what to track across the three independent version numbers involved.
