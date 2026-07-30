@@ -1,9 +1,9 @@
 Series: *COBOL Dialect API v2* — Article 2 of 4 · [Overview](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/COBOL-Dialect-API-v2:-Extending-COBOL-Language-Support-Without-a-Jar)
 
-- 1. [Getting Started with the Dialect API v2](./01-getting-started-with-dialect-api-v2.md)
+- 1. [Getting Started with the Dialect API v2](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/Getting-Started-with-the-COBOL-Dialect-API-v2-(Java%E2%80%90Free-Dialects))
 - **2. Inside `IDocumentProcessingContext`** *(this article)*
-- 3. [Case Study: Building a Production Dialect](./03-case-study-building-a-production-dialect.md)
-- 4. [Publishing and Versioning Your Dialect Extension](./04-publishing-and-versioning-your-dialect-extension.md)
+- 3. [Case Study: Building a Production Dialect](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/Case-Study:-Building-a-Production-Dialect-(DaCo))
+- 4. [Publishing and Versioning Your Dialect Extension](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/Publishing-and-Versioning-Your-Dialect-Extension)
 
 Article 1 registered a dialect and stubbed out a handler. This article covers the object that handler actually receives — `IDocumentProcessingContext` — and the five methods it exposes: `replace`, `replaceWithMap`, `insert`, `resolveCopybook`, and `addDiagnostic`. Every non-trivial **V2** dialect — `SAMPLE` and `DaCo` in this repo, and any dialect you build — is written entirely out of these five calls. (IDMS is not an example here: it's still a V1, jar-based dialect and never touches this object — see article 3.)
 
