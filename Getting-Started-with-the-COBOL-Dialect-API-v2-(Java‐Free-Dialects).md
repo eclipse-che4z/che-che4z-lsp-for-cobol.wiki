@@ -1,9 +1,9 @@
 Series: *COBOL Dialect API v2* — Article 1 of 4 · [Overview](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/COBOL-Dialect-API-v2:-Extending-COBOL-Language-Support-Without-a-Jar)
 
 - **1. Getting Started with the Dialect API v2** *(this article)*
-- 2. [Inside `IDocumentProcessingContext`](./02-inside-idocumentprocessingcontext.md)
-- 3. [Case Study: Building a Production Dialect](./03-case-study-building-a-production-dialect.md)
-- 4. [Publishing and Versioning Your Dialect Extension](./04-publishing-and-versioning-your-dialect-extension.md)
+- 2. [Inside `IDocumentProcessingContext`](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/Inside-IDocumentProcessingContext:-Rewriting-Text,-Resolving-Copybooks,-and-Reporting-Diagnostics)
+- 3. [Case Study: Building a Production Dialect](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/Case-Study:-Building-a-Production-Dialect-(DaCo))
+- 4. [Publishing and Versioning Your Dialect Extension](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/Publishing-and-Versioning-Your-Dialect-Extension)
 
 > This series covers **API v2** only. If you maintain a v1 (jar-based) dialect, see the existing v1 documentation instead.
 
