@@ -12,7 +12,7 @@ The series is grounded entirely in real code from this repository — the [`@cod
 
 | # | Article | Covers |
 |---|---|---|
-| 1 | [Getting Started with the Dialect API v2](./01-getting-started-with-dialect-api-v2.md) | What a dialect extension is, v1 vs. v2 in brief, `getV2Api`/`registerDialect`/`isCopyStatement`, and a full walkthrough matching `sample-dialect-support` |
+| 1 | [Getting Started with the Dialect API v2](./01-getting-started-with-dialect-api-v2) | What a dialect extension is, v1 vs. v2 in brief, `getV2Api`/`registerDialect`/`isCopyStatement`, and a full walkthrough matching `sample-dialect-support` |
 | 2 | [Inside `IDocumentProcessingContext`](./02-inside-idocumentprocessingcontext.md) | The five methods every v2 dialect is built from: `replace`, `replaceWithMap`, `insert`, `resolveCopybook`, `addDiagnostic` — plus the `Item`/`Token` model, when your handler is actually invoked, and what happens if it throws |
 | 3 | [Case Study: Building a Production Dialect](./03-case-study-building-a-production-dialect.md) | How DaCo's real, ANTLR4-grammar-based preprocessor composes those five primitives: copybook resolution with suffix validation, implicit-declaration generation, and statement rewriting from a parse tree |
 | 4 | [Publishing and Versioning Your Dialect Extension](./04-publishing-and-versioning-your-dialect-extension.md) | Packaging with esbuild, `extensionDependencies`, the runtime version-compatibility check, and the three version numbers you're actually tracking |
