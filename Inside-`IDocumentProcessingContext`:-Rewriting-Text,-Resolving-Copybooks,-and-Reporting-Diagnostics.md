@@ -1,6 +1,4 @@
-# Inside `IDocumentProcessingContext`: Rewriting Text, Resolving Copybooks, and Reporting Diagnostics
-
-Series: *COBOL Dialect API v2* — Article 2 of 4 · [Overview](./00-overview.md)
+Series: *COBOL Dialect API v2* — Article 2 of 4 · [Overview](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/COBOL-Dialect-API-v2:-Extending-COBOL-Language-Support-Without-a-Jar)
 
 - 1. [Getting Started with the Dialect API v2](./01-getting-started-with-dialect-api-v2.md)
 - **2. Inside `IDocumentProcessingContext`** *(this article)*
