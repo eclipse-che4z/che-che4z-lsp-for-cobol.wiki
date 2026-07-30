@@ -1,5 +1,3 @@
-# Getting Started with the COBOL Dialect API v2 (Java-Free Dialects)
-
 Series: *COBOL Dialect API v2* — Article 1 of 4 · [Overview](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/COBOL-Dialect-API-v2:-Extending-COBOL-Language-Support-Without-a-Jar)
 
 - **1. Getting Started with the Dialect API v2** *(this article)*
