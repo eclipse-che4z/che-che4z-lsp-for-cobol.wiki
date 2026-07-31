@@ -56,7 +56,7 @@ Two pieces are worth calling out:
 
 ## Build a minimal dialect extension
 
-This walks through the same shape as the [`sample-dialect-support`](../../sample-dialect-support) reference extension in this repository — clone that folder directly if you'd rather start from working code than type it out.
+This walks through the same shape as the [`sample-dialect-support`](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/tree/development/clients/sample-dialect-support) reference extension in this repository — clone that folder directly if you'd rather start from working code than type it out.
 
 ### 1. Declare the dependency and the API package
 
