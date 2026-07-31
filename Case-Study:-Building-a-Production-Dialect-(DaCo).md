@@ -5,7 +5,7 @@ Series: *COBOL Dialect API v2* — Article 3 of 4 · [Overview](https://github.c
 - **3. Case Study: Building a Production Dialect** *(this article)*
 - 4. [Publishing and Versioning Your Dialect Extension](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/Publishing-and-Versioning-Your-Dialect-Extension)
 
-Articles 1 and 2 built and inspected a small, regex-based dialect. This article walks through [`daco-dialect-support`](../../daco-dialect-support), a real dialect shipped for Datacom's `COPY MAID` preprocessor, to show how the same five `IDocumentProcessingContext` primitives scale up to a grammar-based, production-grade preprocessor.
+Articles 1 and 2 built and inspected a small, regex-based dialect. This article walks through [`daco-dialect-support`](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/tree/development/clients/daco-dialect-support), a real dialect shipped for Datacom's `COPY MAID` preprocessor, to show how the same five `IDocumentProcessingContext` primitives scale up to a grammar-based, production-grade preprocessor.
 
 > DaCo also ships a legacy V1 (jar-based) implementation behind a settings toggle (`SettingsService.getApiVersion()`). This article covers **only its V2 code path** — the `v2Api()` branch in `extension.ts` and the engine code it calls.
 
@@ -111,7 +111,7 @@ Two details generalize beyond DaCo:
 - It diffs against what's **already present** (`sections`, gathered by the parser) before generating anything — idempotent, and it never duplicates a section the program declared itself.
 - `SettingsService.getPredefinedSections()` makes the *set* of implicit sections user-configurable, because "which sections Datacom supplies implicitly" is a site-specific convention, not a language constant. If your dialect has similarly configurable conventions, route them through VS Code settings rather than hard-coding them.
 
-`generatePredefinedVariables` follows the same shape for implicit `WORKING-STORAGE`/`LINKAGE` variables, including small heuristics like detecting Datacom's `TBF`/`TBL` table-naming convention to generate the matching control variables (`RCUxxx-Bn`, `TBOxxx-Xn`, etc.) — worth reading directly in [`predefined.ts`](../../daco-dialect-support/src/engine/predefined.ts) if your dialect has similar table/naming conventions to mirror.
+`generatePredefinedVariables` follows the same shape for implicit `WORKING-STORAGE`/`LINKAGE` variables, including small heuristics like detecting Datacom's `TBF`/`TBL` table-naming convention to generate the matching control variables (`RCUxxx-Bn`, `TBOxxx-Xn`, etc.) — worth reading directly in [`predefined.ts`](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/tree/development/clients/daco-dialect-support/src/predefined.ts) if your dialect has similar table/naming conventions to mirror.
 
 ## Deep dive: rewriting statements from a parse tree
 
