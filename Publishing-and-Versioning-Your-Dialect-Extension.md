@@ -101,4 +101,4 @@ Bundle-and-package doesn't validate that your `registerDialect` call still match
 - `extensionDependencies` guarantees install/activation order, not version compatibility — that check happens at runtime in `getV1Api`/`getV2Api`, and your own `activate()` should treat every `Error` return from them as an expected, user-facing condition.
 - Track your dialect extension's own version independently of the API package version — they answer different questions.
 
-This closes the v2 series. See the [overview](./00-overview.md) for the full series summary, or go straight to the [`sample-dialect-support`](../../sample-dialect-support) source to start building.
+This closes the v2 series. See the [overview](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/wiki/COBOL-Dialect-API-v2:-Extending-COBOL-Language-Support-Without-a-Jar) for the full series summary, or go straight to the [`sample-dialect-support`](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/tree/development/clients/sample-dialect-support) source to start building.
