@@ -9,7 +9,7 @@ Article 1 registered a dialect and stubbed out a handler. This article covers th
 
 ## When does your handler actually run?
 
-Nothing so far has said what actually triggers `V2StartProcessingHandler` — and it isn't tied to VS Code's own document-change events in your extension. The language server sends a custom LSP request, `dialect/process`, to the client whenever its own analysis reaches a document tagged with your dialect. The client's [`DialectService`](../../cobol-lsp-vscode-extension/src/dialect/DialectService.ts) looks up your registered handler by dialect name, builds a fresh `IDocumentProcessingContext`, awaits your handler, and serializes the resulting edits back to the server:
+Nothing so far has said what actually triggers `V2StartProcessingHandler` — and it isn't tied to VS Code's own document-change events in your extension. The language server sends a custom LSP request, `dialect/process`, to the client whenever its own analysis reaches a document tagged with your dialect. The client's [`DialectService`](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/blob/development/clients/cobol-lsp-vscode-extension/src/dialect/DialectService.ts) looks up your registered handler by dialect name, builds a fresh `IDocumentProcessingContext`, awaits your handler, and serializes the resulting edits back to the server:
 
 ```ts
 languageClientService.addRequestHandler(
