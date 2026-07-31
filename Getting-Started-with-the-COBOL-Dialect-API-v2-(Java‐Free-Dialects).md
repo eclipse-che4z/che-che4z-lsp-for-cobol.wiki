@@ -11,8 +11,6 @@ Series: *COBOL Dialect API v2* — Article 1 of 4 · [Overview](https://github.c
 
 Many shops run COBOL preprocessors that add custom statements and keywords on top of standard COBOL — think `COPY MAID` for DaCo, or IDMS's embedded DML. **COBOL Language Support** cannot know about every preprocessor in existence, so it exposes a **Dialect API**: a contract that lets a *separate* VS Code extension teach it how to handle one specific dialect.
 
-A dialect extension is registered as an [`extensionDependencies`](https://code.visualstudio.com/api/references/extension-manifest) of `BroadcomMFD.cobol-language-support` and, once activated, calls back into the main extension to say: "when you see this kind of `COPY` statement, hand the text to me."
-
 ## v1 vs v2, in one paragraph
 
 **v1** dialects ship a Java `.jar` that the language server loads and runs in-process. **v2** dialects are pure TypeScript: your extension registers a callback that receives the raw document text and rewrites it directly, with no JVM involvement. This is often called the **"java-free"** dialect API. Everything below is v2.
